@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://3fut4k0lra7r"]
+
+[ext_resource type="Script" uid="uid://d72cem8theu3" path="res://nature/Resources/Common/resource.gd" id="1_8gss8"]
+
+[node name="Resource" type="RigidBody2D" groups=["natureResource"]]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_8gss8")
+
+[node name="Sprite" type="Sprite2D" parent="."]

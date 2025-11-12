@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://giasjobf15x"]
+
+[ext_resource type="Texture2D" uid="uid://djlg23vt8kcip" path="res://art/test_background.png" id="1_yfa23"]
+[ext_resource type="PackedScene" uid="uid://biy84auem73a2" path="res://Hubert/hubert.tscn" id="2_lxp54"]
+[ext_resource type="PackedScene" uid="uid://dxwfru10u5xr4" path="res://camera/camera.tscn" id="3_jda1s"]
+
+[node name="Test" type="Node2D"]
+metadata/_edit_horizontal_guides_ = [50.0]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_yfa23")
+centered = false
+
+[node name="Huberts" type="Node2D" parent="."]
+
+[node name="Hubert" parent="Huberts" instance=ExtResource("2_lxp54")]
+position = Vector2(557, 323)
+
+[node name="Camera2D" parent="." instance=ExtResource("3_jda1s")]
+position = Vector2(557, 323)
+limit_left = 0
+limit_top = 0

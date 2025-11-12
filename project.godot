@@ -1,0 +1,37 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Castle Dory"
+config/features=PackedStringArray("4.4", "Forward Plus")
+config/icon="res://art/icon.svg"
+
+[autoload]
+
+Selector="*res://selector/selector.gd"
+Global="*res://autoloads/Global.gd"
+BeehaveGlobalMetrics="*res://addons/beehave/metrics/beehave_global_metrics.gd"
+BeehaveGlobalDebugger="*res://addons/beehave/debug/global_debugger.gd"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/beehave/plugin.cfg")
+
+[layer_names]
+
+2d_physics/layer_1="Hubert"
+2d_physics/layer_2="NatureStatic"
+2d_physics/layer_3="NatureResource"
+2d_physics/layer_4="Building"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0

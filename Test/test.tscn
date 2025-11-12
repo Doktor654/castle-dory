@@ -1,0 +1,111 @@
+[gd_scene load_steps=10 format=3 uid="uid://giasjobf15x"]
+
+[ext_resource type="Script" uid="uid://cpnorwdwnmd8w" path="res://Test/test.gd" id="1_su4bj"]
+[ext_resource type="Texture2D" uid="uid://djlg23vt8kcip" path="res://art/test_background.png" id="1_yfa23"]
+[ext_resource type="PackedScene" uid="uid://biy84auem73a2" path="res://Hubert/hubert.tscn" id="2_lxp54"]
+[ext_resource type="PackedScene" uid="uid://dxwfru10u5xr4" path="res://camera/camera.tscn" id="3_jda1s"]
+[ext_resource type="Texture2D" uid="uid://dssvoel5pltmy" path="res://art/nature/rock.png" id="4_1ihti"]
+[ext_resource type="PackedScene" uid="uid://bm863p5xees2c" path="res://nature/tree/tree.tscn" id="4_wbqg2"]
+[ext_resource type="PackedScene" uid="uid://ca8hctdijs1rc" path="res://nature/Resources/Log/wood.tscn" id="7_hxhys"]
+[ext_resource type="PackedScene" uid="uid://dv0h7cbvn0cfh" path="res://UI/WorkUI/WorkUI.tscn" id="8_6kqi2"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_jda1s"]
+outlines = Array[PackedVector2Array]([PackedVector2Array(1983, 39, 1981, 1125, 68, 1123, 64, 47)])
+agent_radius = 3.0
+
+[node name="Test" type="Node2D"]
+script = ExtResource("1_su4bj")
+metadata/_edit_horizontal_guides_ = [50.0]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(63, 41)
+texture = ExtResource("1_yfa23")
+centered = false
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+unique_name_in_owner = true
+y_sort_enabled = true
+navigation_polygon = SubResource("NavigationPolygon_jda1s")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="NavigationRegion2D"]
+y_sort_enabled = true
+position = Vector2(562, 345)
+
+[node name="Sprite2D" type="Sprite2D" parent="NavigationRegion2D/StaticBody2D"]
+y_sort_enabled = true
+texture = ExtResource("4_1ihti")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="NavigationRegion2D/StaticBody2D"]
+polygon = PackedVector2Array(-7, 8, -7, 5, -3, 4, 3, 4, 6, 5, 6, 8)
+
+[node name="Tree" parent="NavigationRegion2D" instance=ExtResource("4_wbqg2")]
+position = Vector2(518, 297)
+
+[node name="Tree2" parent="NavigationRegion2D" instance=ExtResource("4_wbqg2")]
+position = Vector2(502, 278)
+
+[node name="Tree3" parent="NavigationRegion2D" instance=ExtResource("4_wbqg2")]
+position = Vector2(540, 271)
+
+[node name="Tree4" parent="NavigationRegion2D" instance=ExtResource("4_wbqg2")]
+position = Vector2(476, 266)
+
+[node name="Tree5" parent="NavigationRegion2D" instance=ExtResource("4_wbqg2")]
+position = Vector2(458, 288)
+
+[node name="Tree6" parent="NavigationRegion2D" instance=ExtResource("4_wbqg2")]
+position = Vector2(442, 265)
+
+[node name="Tree7" parent="NavigationRegion2D" instance=ExtResource("4_wbqg2")]
+position = Vector2(490, 246)
+
+[node name="Tree8" parent="NavigationRegion2D" instance=ExtResource("4_wbqg2")]
+position = Vector2(526, 244)
+
+[node name="Tree9" parent="NavigationRegion2D" instance=ExtResource("4_wbqg2")]
+position = Vector2(559, 251)
+
+[node name="Tree10" parent="NavigationRegion2D" instance=ExtResource("4_wbqg2")]
+position = Vector2(430, 283)
+
+[node name="Tree11" parent="NavigationRegion2D" instance=ExtResource("4_wbqg2")]
+position = Vector2(423, 247)
+
+[node name="Tree12" parent="NavigationRegion2D" instance=ExtResource("4_wbqg2")]
+position = Vector2(460, 229)
+
+[node name="Resources" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Huberts" type="Node2D" parent="."]
+
+[node name="Hubert" parent="Huberts" instance=ExtResource("2_lxp54")]
+position = Vector2(557, 323)
+
+[node name="Hubert2" parent="Huberts" instance=ExtResource("2_lxp54")]
+position = Vector2(613, 304)
+
+[node name="Hubert3" parent="Huberts" instance=ExtResource("2_lxp54")]
+position = Vector2(593, 352)
+
+[node name="Camera2D" parent="." instance=ExtResource("3_jda1s")]
+position = Vector2(557, 323)
+limit_left = 0
+limit_top = 0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Wood" parent="." instance=ExtResource("7_hxhys")]
+position = Vector2(492, 336)
+
+[node name="WorkUi" parent="." instance=ExtResource("8_6kqi2")]
+position = Vector2(590, 304)
+current_work = "Gather"
+
+[node name="WorkUi2" parent="." instance=ExtResource("8_6kqi2")]
+position = Vector2(469, 304)
+current_work = "ChopWood"
+
+[node name="WorkUi3" parent="." instance=ExtResource("8_6kqi2")]
+position = Vector2(459, 366)
+current_work = "Building"

@@ -1,0 +1,678 @@
+[gd_scene load_steps=31 format=3 uid="uid://biy84auem73a2"]
+
+[ext_resource type="Script" uid="uid://cicmckokt64i" path="res://Hubert/hubert.gd" id="1_cejjq"]
+[ext_resource type="Texture2D" uid="uid://bou6mv07ff62m" path="res://art/Hubert.png" id="1_qtogg"]
+[ext_resource type="Shader" uid="uid://dg1bpvm87p6tw" path="res://Hubert/selected.gdshader" id="3_0d2sr"]
+[ext_resource type="Texture2D" uid="uid://2g4l0jd80ysw" path="res://art/icons/work/ChoppIcon.png" id="3_sedgo"]
+[ext_resource type="Texture2D" uid="uid://cprtnsqc8fxbn" path="res://art/hubert_arm2.png" id="4_c5wwb"]
+[ext_resource type="Script" uid="uid://bb0t2ovl7wifo" path="res://addons/beehave/nodes/beehave_tree.gd" id="5_ql7dk"]
+[ext_resource type="Script" uid="uid://cg016dbe7gs1x" path="res://addons/beehave/nodes/composites/sequence.gd" id="6_y0pvb"]
+[ext_resource type="Script" uid="uid://cq6mnt74gy4xu" path="res://Hubert/Work/Gather/condition_leaf.gd" id="7_bwncm"]
+[ext_resource type="Script" uid="uid://0jweilb621hu" path="res://Hubert/Work/Gather/find_resource.gd" id="8_y0pvb"]
+[ext_resource type="Script" uid="uid://bmk0s5xuye8x6" path="res://Hubert/Work/Gather/pick_and_walk.gd" id="9_bwncm"]
+[ext_resource type="Script" uid="uid://cyhey8e5aqy2" path="res://Hubert/has_resource.gd" id="11_5vdl1"]
+[ext_resource type="Script" uid="uid://cs87j6bwgjfvk" path="res://Hubert/Work/Chop/condition_leaf.gd" id="11_mauls"]
+[ext_resource type="Script" uid="uid://wsgfe3ifvdmp" path="res://Hubert/Work/Chop/find_tree.gd" id="12_7svnr"]
+[ext_resource type="Script" uid="uid://davg8r1ux7bey" path="res://Hubert/check_for_stockpile.gd" id="12_8og6m"]
+[ext_resource type="Script" uid="uid://c1mtn3qtjp2g2" path="res://Hubert/Work/Chop/pick_tree_and_walk.gd" id="13_00eto"]
+[ext_resource type="Script" uid="uid://dxvrslxsuhm44" path="res://Hubert/walk_to_closest.gd" id="13_pr0hb"]
+[ext_resource type="Script" uid="uid://clqr2caqumsmu" path="res://Hubert/Work/Chop/chop_tree.gd" id="14_3bssy"]
+[ext_resource type="Script" uid="uid://ebu42vwhj2r8" path="res://Hubert/Work/Chop/on_pos.gd" id="14_hscbr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0d2sr"]
+shader = ExtResource("3_0d2sr")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/diameter = 0.25
+shader_parameter/thickness = 0.015
+shader_parameter/frequency = 10.0
+shader_parameter/phase = 0.0
+
+[sub_resource type="Animation" id="Animation_bwncm"]
+resource_name = "Chop"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HubertSprite:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.7, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.176278, 0.178024, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HubertSprite/Arm_right:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.71, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -3.7542, -0.490438, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HitArea/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.65, 0.96),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+
+[sub_resource type="Animation" id="Animation_qtogg"]
+resource_name = "Idle"
+length = 0.6
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HubertSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -8), Vector2(0, -8)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HubertSprite:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HubertSprite/Arm_left:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HubertSprite/Arm_right:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_c5wwb"]
+resource_name = "Idle_pickup"
+length = 0.6
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HubertSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -8), Vector2(0, -8)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HubertSprite:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HubertSprite/Arm_left:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [3.42783]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HubertSprite/Arm_right:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-3.38594]
+}
+
+[sub_resource type="Animation" id="Animation_cejjq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HubertSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -8)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HubertSprite:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HubertSprite/Arm_right:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HubertSprite/Arm_left:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("HitArea/CollisionShape2D:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("HubertSprite/HoldingSpot:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -10)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".:dropping")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".:holding_item")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_0d2sr"]
+resource_name = "walk"
+length = 0.6
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HubertSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -8), Vector2(0, -9), Vector2(0, -8), Vector2(0, -9)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HubertSprite:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.178024, 0.0, 0.174533]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HubertSprite:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HubertSprite/Arm_right:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.111701, 0.0, 0.111701, 1.95576e-08]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("HubertSprite/Arm_left:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.164061, 0.0, -0.10472, -1.24836e-08]
+}
+
+[sub_resource type="Animation" id="Animation_bp0if"]
+resource_name = "walk_pickup"
+length = 0.6
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HubertSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -8), Vector2(0, -9), Vector2(0, -8), Vector2(0, -9)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HubertSprite:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.178024, 0.0, 0.174533]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HubertSprite/Arm_right:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.8543]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HubertSprite/Arm_left:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [3.41386]
+}
+
+[sub_resource type="Animation" id="Animation_pr0hb"]
+resource_name = "ThrowItem"
+length = 0.8
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HubertSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -8), Vector2(0, -8)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HubertSprite:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HubertSprite/Arm_left:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [3.42783, 2.54329, 3.79677, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HubertSprite/Arm_right:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.5, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-3.38594, -4.19805, -2.84347, -2.84347, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("HubertSprite/HoldingSpot:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.5, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -10), Vector2(-5, -8), Vector2(4, -10), Vector2(4, -10), Vector2(0, -10)]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"drop_item"
+}]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".:dropping")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".:holding_item")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0d2sr"]
+_data = {
+&"Chop": SubResource("Animation_bwncm"),
+&"Idle": SubResource("Animation_qtogg"),
+&"Idle_pickup": SubResource("Animation_c5wwb"),
+&"RESET": SubResource("Animation_cejjq"),
+&"ThrowItem": SubResource("Animation_pr0hb"),
+&"walk": SubResource("Animation_0d2sr"),
+&"walk_pickup": SubResource("Animation_bp0if")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0d2sr"]
+size = Vector2(6, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_00eto"]
+size = Vector2(14, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c5wwb"]
+
+[node name="Hubert" type="CharacterBody2D" groups=["selectable_unit"]]
+y_sort_enabled = true
+script = ExtResource("1_cejjq")
+
+[node name="SelectCircle" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_0d2sr")
+offset_left = -20.0
+offset_top = -21.0
+offset_right = 20.0
+offset_bottom = 19.0
+
+[node name="Work" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+position = Vector2(6, -14)
+scale = Vector2(0.34375, 0.34375)
+texture = ExtResource("3_sedgo")
+
+[node name="HubertSprite" type="Sprite2D" parent="."]
+y_sort_enabled = true
+position = Vector2(0, -8)
+texture = ExtResource("1_qtogg")
+
+[node name="Arm_left" type="Sprite2D" parent="HubertSprite"]
+position = Vector2(-4, -2)
+texture = ExtResource("4_c5wwb")
+offset = Vector2(0, 4)
+
+[node name="Arm_right" type="Sprite2D" parent="HubertSprite"]
+position = Vector2(4, -2)
+texture = ExtResource("4_c5wwb")
+offset = Vector2(0, 4)
+
+[node name="HoldingSpot" type="Marker2D" parent="HubertSprite"]
+unique_name_in_owner = true
+z_index = 1
+position = Vector2(0, -10)
+rotation = -0.000939682
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries = {
+&"": SubResource("AnimationLibrary_0d2sr")
+}
+autoplay = "Idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+y_sort_enabled = true
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_0d2sr")
+
+[node name="HitArea" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea"]
+position = Vector2(13, -6)
+shape = SubResource("RectangleShape2D_00eto")
+disabled = true
+debug_color = Color(0.815686, 0, 0.0666667, 0.635294)
+
+[node name="PickupArea" type="Area2D" parent="."]
+position = Vector2(0, -8)
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea"]
+position = Vector2(0, 0.5)
+shape = SubResource("CircleShape2D_c5wwb")
+debug_color = Color(0.771297, 0.360714, 0.670617, 0.42)
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_desired_distance = 1.0
+target_desired_distance = 2.0
+path_max_distance = 1000.0
+path_postprocessing = 2
+avoidance_enabled = true
+debug_enabled = true
+debug_use_custom = true
+debug_path_custom_color = Color(0.580392, 0.478431, 1, 1)
+debug_path_custom_point_size = 1.35
+
+[node name="GatherWork" type="Node" parent="." node_paths=PackedStringArray("blackboard", "actor")]
+script = ExtResource("5_ql7dk")
+blackboard = NodePath("@Node@21821")
+actor = NodePath("..")
+metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
+
+[node name="GatherWork" type="Node" parent="GatherWork"]
+script = ExtResource("6_y0pvb")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="ConditionLeaf" type="Node" parent="GatherWork/GatherWork"]
+script = ExtResource("7_bwncm")
+metadata/_custom_type_script = "uid://cbnbvj8prv63i"
+
+[node name="FindResource" type="Node" parent="GatherWork/GatherWork"]
+script = ExtResource("8_y0pvb")
+metadata/_custom_type_script = "uid://cv74jjdrwevpr"
+
+[node name="PickAndWalk" type="Node" parent="GatherWork/GatherWork"]
+script = ExtResource("9_bwncm")
+metadata/_custom_type_script = "uid://cv74jjdrwevpr"
+
+[node name="HasResource" type="Node" parent="GatherWork/GatherWork"]
+script = ExtResource("11_5vdl1")
+metadata/_custom_type_script = "uid://cbnbvj8prv63i"
+
+[node name="CheckForStockpile" type="Node" parent="GatherWork/GatherWork"]
+script = ExtResource("12_8og6m")
+metadata/_custom_type_script = "uid://cbnbvj8prv63i"
+
+[node name="WalkToClosest" type="Node" parent="GatherWork/GatherWork"]
+script = ExtResource("13_pr0hb")
+metadata/_custom_type_script = "uid://cv74jjdrwevpr"
+
+[node name="WoodChopWork" type="Node" parent="." node_paths=PackedStringArray("blackboard", "actor")]
+script = ExtResource("5_ql7dk")
+blackboard = NodePath("@Node@21822")
+actor = NodePath("..")
+metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
+
+[node name="ChopWork" type="Node" parent="WoodChopWork"]
+script = ExtResource("6_y0pvb")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="ConditionLeaf" type="Node" parent="WoodChopWork/ChopWork"]
+script = ExtResource("11_mauls")
+metadata/_custom_type_script = "uid://cbnbvj8prv63i"
+
+[node name="FindTree" type="Node" parent="WoodChopWork/ChopWork"]
+script = ExtResource("12_7svnr")
+metadata/_custom_type_script = "uid://cv74jjdrwevpr"
+
+[node name="PickTreeAndWalk" type="Node" parent="WoodChopWork/ChopWork"]
+script = ExtResource("13_00eto")
+metadata/_custom_type_script = "uid://cv74jjdrwevpr"
+
+[node name="onPos" type="Node" parent="WoodChopWork/ChopWork"]
+script = ExtResource("14_hscbr")
+metadata/_custom_type_script = "uid://cbnbvj8prv63i"
+
+[node name="ChopTree" type="Node" parent="WoodChopWork/ChopWork"]
+script = ExtResource("14_3bssy")
+metadata/_custom_type_script = "uid://cv74jjdrwevpr"
+
+[node name="ConstructWork" type="Node" parent="." node_paths=PackedStringArray("blackboard", "actor")]
+script = ExtResource("5_ql7dk")
+blackboard = NodePath("@Node@81585")
+actor = NodePath("..")
+metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
+
+[node name="SequenceComposite" type="Node" parent="ConstructWork"]
+script = ExtResource("6_y0pvb")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="area_entered" from="HitArea" to="." method="_on_hit_area_area_entered"]
+[connection signal="body_entered" from="HitArea" to="." method="_on_hit_area_body_entered"]
+[connection signal="area_entered" from="PickupArea" to="." method="_on_pickup_area_area_entered"]
+[connection signal="input_event" from="PickupArea" to="." method="_on_area_2d_input_event"]

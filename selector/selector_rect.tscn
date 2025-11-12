@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://c0jmpsdy8etfe"]
+
+[ext_resource type="Shader" uid="uid://bc3mrfrvxmk08" path="res://selector/select_rect.gdshader" id="1_1d7d2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ri47e"]
+shader = ExtResource("1_1d7d2")
+shader_parameter/color = Color(0.560784, 1, 0.431373, 1)
+shader_parameter/direction = -1.0
+shader_parameter/frequency = 15.0
+shader_parameter/speed = 3.0
+shader_parameter/radius = 1.0
+shader_parameter/line_thickness = 0.01
+
+[node name="SelectorRect" type="ColorRect"]
+material = SubResource("ShaderMaterial_ri47e")
+offset_right = 40.0
+offset_bottom = 40.0

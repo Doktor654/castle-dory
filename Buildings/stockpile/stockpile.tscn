@@ -1,0 +1,56 @@
+[gd_scene load_steps=6 format=3 uid="uid://cdaxa6rufc6fv"]
+
+[ext_resource type="Script" uid="uid://byh7tw4gdir4s" path="res://Buildings/stockpile/stockpile.gd" id="1_gbpa2"]
+[ext_resource type="Texture2D" uid="uid://v8rsicapms8" path="res://art/buildings/stockpile.png" id="2_gbpa2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gbpa2"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tuidq"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jjusv"]
+size = Vector2(24, 24)
+
+[node name="Stockpile" type="StaticBody2D"]
+collision_layer = 8
+collision_mask = 9
+script = ExtResource("1_gbpa2")
+Resources_for_building = {
+"Wood": 1
+}
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+texture = ExtResource("2_gbpa2")
+hframes = 4
+vframes = 2
+
+[node name="CollisionCheck" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 14
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionCheck"]
+shape = SubResource("RectangleShape2D_gbpa2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_tuidq")
+disabled = true
+debug_color = Color(0.952941, 0.0509804, 0.231373, 0.419608)
+
+[node name="AddResourceArea" type="Area2D" parent="."]
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AddResourceArea"]
+shape = SubResource("RectangleShape2D_jjusv")
+debug_color = Color(0.526586, 0.426603, 0.972769, 0.42)
+
+[node name="RequestTimer" type="Timer" parent="."]
+wait_time = 0.1
+autostart = true
+
+[connection signal="building_built" from="." to="." method="_on_building_built"]
+[connection signal="building_placed" from="." to="." method="_on_building_placed"]
+[connection signal="body_entered" from="AddResourceArea" to="." method="_on_add_resource_area_body_entered"]
+[connection signal="body_exited" from="AddResourceArea" to="." method="_on_add_resource_area_body_exited"]
+[connection signal="timeout" from="RequestTimer" to="." method="_on_request_timer_timeout"]

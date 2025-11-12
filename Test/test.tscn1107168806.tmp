@@ -1,0 +1,51 @@
+[gd_scene load_steps=6 format=3 uid="uid://giasjobf15x"]
+
+[ext_resource type="Texture2D" uid="uid://djlg23vt8kcip" path="res://art/test_background.png" id="1_yfa23"]
+[ext_resource type="PackedScene" uid="uid://biy84auem73a2" path="res://Hubert/hubert.tscn" id="2_lxp54"]
+[ext_resource type="PackedScene" uid="uid://dxwfru10u5xr4" path="res://camera/camera.tscn" id="3_jda1s"]
+[ext_resource type="Texture2D" uid="uid://dssvoel5pltmy" path="res://art/rock.png" id="4_1ihti"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_jda1s"]
+vertices = PackedVector2Array(1971.01, 1114.98, 77.9609, 1113.01, 74.0312, 56.9531, 1972.98, 49.0391)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(1983, 39, 1981, 1125, 68, 1123, 64, 47)])
+
+[node name="Test" type="Node2D"]
+metadata/_edit_horizontal_guides_ = [50.0]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(63, 41)
+texture = ExtResource("1_yfa23")
+centered = false
+
+[node name="Huberts" type="Node2D" parent="."]
+
+[node name="Hubert" parent="Huberts" instance=ExtResource("2_lxp54")]
+position = Vector2(557, 323)
+
+[node name="Hubert2" parent="Huberts" instance=ExtResource("2_lxp54")]
+position = Vector2(613, 304)
+
+[node name="Hubert3" parent="Huberts" instance=ExtResource("2_lxp54")]
+position = Vector2(593, 352)
+
+[node name="Camera2D" parent="." instance=ExtResource("3_jda1s")]
+position = Vector2(557, 323)
+limit_left = 0
+limit_top = 0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_jda1s")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(500, 300)
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+texture = ExtResource("4_1ihti")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="StaticBody2D"]
+radius = 0.1
+vertices = PackedVector2Array(-8, 8, -8, 5, -2, -3, 5, 0, 7, 8)
+affect_navigation_mesh = true

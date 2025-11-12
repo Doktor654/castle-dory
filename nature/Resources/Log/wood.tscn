@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3 uid="uid://ca8hctdijs1rc"]
+
+[ext_resource type="Script" uid="uid://bqw6mxfor5ue2" path="res://nature/Resources/Log/wood.gd" id="1_t3isd"]
+[ext_resource type="Texture2D" uid="uid://d0u2270jsua7k" path="res://art/icons/log.png" id="2_qlrxr"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_t3isd"]
+rough = true
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t3isd"]
+radius = 7.0
+
+[node name="Wood" type="RigidBody2D" groups=["natureResource"]]
+collision_layer = 4
+collision_mask = 15
+physics_material_override = SubResource("PhysicsMaterial_t3isd")
+gravity_scale = 0.0
+linear_damp = 10.581
+script = ExtResource("1_t3isd")
+type = "Wood"
+metadata/_custom_type_script = "uid://d72cem8theu3"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_qlrxr")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, 4, -4, 4, -4, 0, 0, -4, 4, -4, 4, 0)
+
+[node name="PickupArea" type="Area2D" parent="." groups=["natureResource"]]
+unique_name_in_owner = true
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea"]
+shape = SubResource("CircleShape2D_t3isd")
+debug_color = Color(0.599427, 0.467749, 0.733803, 0.42)
+
+[connection signal="thrown" from="." to="." method="_on_thrown"]

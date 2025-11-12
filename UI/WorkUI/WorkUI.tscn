@@ -1,0 +1,110 @@
+[gd_scene load_steps=8 format=3 uid="uid://dv0h7cbvn0cfh"]
+
+[ext_resource type="Script" uid="uid://dx6qtu8mme2uk" path="res://UI/WorkUI/work_ui.gd" id="1_0e58b"]
+[ext_resource type="Texture2D" uid="uid://bcoclb5p5vcx4" path="res://art/icons/work/GatherIcon.png" id="1_fwls8"]
+[ext_resource type="Shader" uid="uid://df7mbt3t3vg1m" path="res://UI/WorkUI/WorkUI.gdshader" id="3_rnhw7"]
+[ext_resource type="Texture2D" uid="uid://cy5ydtblmfuyy" path="res://art/icons/buildings/stockpile_Icon.png" id="4_aq042"]
+[ext_resource type="Script" uid="uid://f66noe84wq3d" path="res://UI/WorkUI/building_ui.gd" id="4_onlo3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aq042"]
+shader = ExtResource("3_rnhw7")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/diameter = 0.225
+shader_parameter/thickness = 0.01
+shader_parameter/frequency = 10.0
+shader_parameter/phase = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rnhw7"]
+radius = 95.4521
+
+[node name="WorkUi" type="Node2D"]
+scale = Vector2(0.3, 0.3)
+script = ExtResource("1_0e58b")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Circle" type="ColorRect" parent="Control"]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_aq042")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -438.0
+offset_top = -415.0
+offset_right = 438.0
+offset_bottom = 415.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Control"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(20, 20)
+texture = ExtResource("1_fwls8")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_rnhw7")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="BuildingUI" type="Control" parent="CanvasLayer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_onlo3")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/BuildingUI"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -101.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Stockpile" type="TextureButton" parent="CanvasLayer/BuildingUI/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture_normal = ExtResource("4_aq042")
+stretch_mode = 0
+
+[connection signal="gui_input" from="Control/Icon" to="." method="_on_icon_gui_input"]
+[connection signal="mouse_entered" from="Control/Icon" to="." method="_on_icon_mouse_entered"]
+[connection signal="mouse_exited" from="Control/Icon" to="." method="_on_icon_mouse_exited"]
+[connection signal="mouse_entered" from="CanvasLayer/BuildingUI/HBoxContainer" to="CanvasLayer/BuildingUI" method="_on_h_box_container_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/BuildingUI/HBoxContainer" to="CanvasLayer/BuildingUI" method="_on_h_box_container_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/BuildingUI/HBoxContainer/Stockpile" to="CanvasLayer/BuildingUI" method="_on_stockpile_pressed"]
